@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_teacher_tree" model="ir.ui.view">
+        <field name="name">internship.teacher.tree</field>
+        <field name="model">internship.teacher</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="nip"/>
+                <field name="subject"/>
+                <field name="phone"/>
+                <field name="email"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_teacher_form" model="ir.ui.view">
+        <field name="name">internship.teacher.form</field>
+        <field name="model">internship.teacher</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Nama Guru"/>
+                        <h1><field name="name" placeholder="Nama Lengkap &amp; Gelar"/></h1>
+                    </div>
+                    <group>
+                        <group string="Informasi Akademik">
+                            <field name="nip" placeholder="Contoh: 1980..."/>
+                            <field name="subject" placeholder="Contoh: PPLG"/>
+                        </group>
+                        <group string="Kontak &amp; Akun">
+                            <field name="phone" widget="phone"/>
+                            <field name="email" widget="email" placeholder="contoh@sekolah.sch.id"/>
+                            <field name="user_id" string="Akun Login Guru" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Daftar Siswa Bimbingan">
+                            <field name="student_ids" readonly="1">
+                                <tree>
+                                    <field name="nama"/>
+                                    <field name="nis"/>
+                                    <field name="class_name"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_teacher" model="ir.actions.act_window">
+        <field name="name">Teachers</field>
+        <field name="res_model">internship.teacher</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

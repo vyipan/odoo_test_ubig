@@ -1,0 +1,72 @@
+<odoo>
+
+    <!-- ROOT MENU -->
+    <menuitem id="menu_intern_root"
+              name="Magang"
+              sequence="10"/>
+
+
+    <!-- STUDENT ACTION -->
+    <record id="action_student" model="ir.actions.act_window">
+        <field name="name">Students</field>
+        <field name="res_model">intern.students</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_student"
+              name="Student"
+              parent="menu_intern_root"
+              action="action_student"/>
+
+
+    <!-- TEACHER -->
+    <record id="action_teacher" model="ir.actions.act_window">
+        <field name="name">Teachers</field>
+        <field name="res_model">intern.teacher</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_teacher"
+              name="Teachers"
+              parent="menu_intern_root"
+              action="action_teacher"/>
+
+
+    <!-- DUDI -->
+    <record id="action_dudi" model="ir.actions.act_window">
+        <field name="name">Companies</field>
+        <field name="res_model">intern.dudi</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_dudi"
+              name="Companies"
+              parent="menu_intern_root"
+              action="action_dudi"/>
+
+
+    <!-- INTERNSHIP -->
+    <record id="action_internship_student" model="ir.actions.act_window">
+    <field name="name">Siswa</field>
+    <field name="res_model">intern.student</field> <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_internship_student" 
+          name="Daftar Siswa" 
+          parent="menu_internship_admin" 
+          action="action_internship_student" 
+          sequence="25"/>
+
+    <!-- LOGBOOK -->
+    <record id="action_logbook" model="ir.actions.act_window">
+        <field name="name">Logbooks</field>
+        <field name="res_model">intern.logbook</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_logbook"
+              name="Logbooks"
+              parent="menu_intern_root"
+              action="action_logbook"/>
+
+</odoo>

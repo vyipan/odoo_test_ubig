@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_internship_placement_graph" model="ir.ui.view">
+        <field name="name">internship.placement.graph</field>
+        <field name="model">internship.placement</field>
+        <field name="arch" type="xml">
+            <graph string="Statistik Penempatan Magang" type="bar" sample="1">
+                <field name="dudi_id"/>
+                <field name="student_id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_internship_placement_pivot" model="ir.ui.view">
+        <field name="name">internship.placement.pivot</field>
+        <field name="model">internship.placement</field>
+        <field name="arch" type="xml">
+            <pivot string="Analisis Magang" sample="1">
+                <field name="date_start" interval="month" type="row"/>
+                <field name="state" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_internship_dashboard" model="ir.actions.act_window">
+        <field name="name">Dashboard Analisis</field>
+        <field name="res_model">internship.placement</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Grafik akan muncul otomatis setelah ada data penempatan.
+            </p>
+        </field>
+    </record>
+</odoo>

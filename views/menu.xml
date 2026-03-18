@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_internship_root" 
+              name="Sistem Magang" 
+              web_icon="internship_management,static/description/icon.png"
+              sequence="10"/>
+
+    <menuitem id="menu_item_dashboard" 
+              name="Dashboard" 
+              parent="menu_internship_root" 
+              action="action_internship_dashboard" 
+              sequence="5"
+              groups="internship_management.group_internship_teacher,base.group_system"/>
+
+    <menuitem id="menu_internship_master" 
+              name="Master Data" 
+              parent="menu_internship_root" 
+              sequence="20"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_internship_operation" 
+              name="Operasional Magang" 
+              parent="menu_internship_root" 
+              sequence="30"/>
+
+    <record id="action_internship_dashboard" model="ir.actions.act_window">
+        <field name="name">Dashboard Analisis</field>
+        <field name="res_model">internship.placement</field>
+        <field name="view_mode">graph,pivot</field>
+    </record>
+
+    <record id="action_internship_student" model="ir.actions.act_window">
+        <field name="name">Siswa</field>
+        <field name="res_model">internship.student</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_internship_teacher" model="ir.actions.act_window">
+        <field name="name">Guru</field>
+        <field name="res_model">internship.teacher</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_internship_dudi" model="ir.actions.act_window">
+        <field name="name">DUDI Partner</field>
+        <field name="res_model">internship.dudi</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_internship_placement" model="ir.actions.act_window">
+        <field name="name">Penempatan Magang</field>
+        <field name="res_model">internship.placement</field>
+        <field name="view_mode">tree,form,kanban</field>
+    </record>
+
+    <record id="action_internship_logbook" model="ir.actions.act_window">
+        <field name="name">Logbook Siswa</field>
+        <field name="res_model">internship.logbook</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_item_student" 
+              name="Siswa" 
+              parent="menu_internship_master" 
+              action="action_internship_student" 
+              sequence="10" 
+              groups="base.group_system"/>
+              
+    <menuitem id="menu_item_teacher" 
+              name="Guru" 
+              parent="menu_internship_master" 
+              action="action_internship_teacher" 
+              sequence="20" 
+              groups="base.group_system"/>
+              
+    <menuitem id="menu_item_dudi" 
+              name="DUDI" 
+              parent="menu_internship_master" 
+              action="action_internship_dudi" 
+              sequence="30" 
+              groups="base.group_system"/>
+
+    <menuitem id="menu_item_placement" 
+              name="Data Penempatan" 
+              parent="menu_internship_operation" 
+              action="action_internship_placement" 
+              sequence="10"/>
+              
+    <menuitem id="menu_item_logbook" 
+              name="Logbook Siswa" 
+              parent="menu_internship_operation" 
+              action="action_internship_logbook" 
+              sequence="20"/>
+</odoo>

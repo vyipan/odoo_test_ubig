@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_internship_student,internship.student,model_internship_student,base.group_user,1,1,1,1
+access_internship_teacher,internship.teacher,model_internship_teacher,base.group_user,1,1,1,1
+access_internship_dudi,internship.dudi,model_internship_dudi,base.group_user,1,1,1,1
+access_internship_placement,internship.placement,model_internship_placement,base.group_user,1,1,1,1
+access_internship_logbook,internship.logbook,model_internship_logbook,base.group_user,1,1,1,1

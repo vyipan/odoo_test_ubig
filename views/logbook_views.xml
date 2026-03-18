@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_internship_logbook_form" model="ir.ui.view">
+        <field name="name">internship.logbook.form</field>
+        <field name="model">internship.logbook</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" string="Setujui Laporan" type="object" class="oe_highlight" 
+                            invisible="state != 'pending'" 
+                            groups="internship_management.group_internship_teacher,base.group_system"/>
+                    
+                    <button name="action_reject" string="Tolak Laporan" type="object" class="btn-danger" 
+                            invisible="state != 'pending'" 
+                            groups="internship_management.group_internship_teacher,base.group_system"/>
+                    
+                    <button name="action_pending" string="Ajukan Revisi" type="object" class="oe_highlight"
+                            invisible="state != 'rejected'"/>
+                    
+                    <button name="action_pending" string="Set ke Pending" type="object" 
+                            invisible="state == 'pending'" 
+                            groups="base.group_system"/>
+
+                    <field name="state" widget="statusbar" statusbar_visible="pending,approved,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Informasi Dasar">
+                            <field name="is_teacher" invisible="1"/> 
+                            <field name="student_id" readonly="1" force_save="1"/>
+                            <field name="date" readonly="state == 'approved'"/>
+                        </group>
+                        <group string="Referensi Magang">
+                            <field name="placement_id" readonly="1" force_save="1"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Laporan Harian">
+                            <group>
+                                <field name="activity" string="Kegiatan Siswa"
+                                       readonly="is_teacher == True or state == 'approved'" 
+                                       force_save="1"
+                                       placeholder="Tuliskan kegiatan magang hari ini..."/>
+                                
+                                <field name="attachment" widget="image" class="oe_avatar"
+                                       readonly="is_teacher == True or state == 'approved'"/>
+                            </group>
+                        </page>
+                        <page string="Evaluasi Guru">
+                            <group>
+                                <field name="teacher_note" string="Catatan Pembimbing"
+                                       readonly="is_teacher == False"
+                                       placeholder="Berikan masukan atau alasan penolakan di sini..."/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_internship_logbook_tree" model="ir.ui.view">
+        <field name="name">internship.logbook.tree</field>
+        <field name="model">internship.logbook</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="state == 'approved'" decoration-danger="state == 'rejected'" decoration-warning="state == 'pending'">
+                <field name="date"/>
+                <field name="student_id"/>
+                <field name="activity" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'" decoration-info="state == 'pending'"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_logbook_search" model="ir.ui.view">
+        <field name="name">internship.logbook.search</field>
+        <field name="model">internship.logbook</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="student_id"/>
+                <field name="placement_id"/>
+                <filter string="Laporan Menunggu" 
+                        name="filter_pending" 
+                        domain="[('state', '=', 'pending')]"/>
+            </search>
+        </field>
+    </record>
+</odoo>

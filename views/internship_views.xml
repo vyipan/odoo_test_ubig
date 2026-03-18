@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_internship_placement_tree" model="ir.ui.view">
+        <field name="name">internship.placement.tree</field>
+        <field name="model">internship.placement</field>
+        <field name="arch" type="xml">
+            <tree decoration-info="state == 'active'" decoration-success="state == 'done'" decoration-warning="state == 'draft'">
+                <field name="name"/>
+                <field name="student_id"/>
+                <field name="dudi_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="grade" string="Nilai"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_internship_placement_form" model="ir.ui.view">
+        <field name="name">internship.placement.form</field>
+        <field name="model">internship.placement</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_activate" string="Mulai Magang" type="object" class="oe_highlight" 
+                            invisible="state != 'draft'" 
+                            groups="internship_management.group_internship_teacher,base.group_system"/>
+                    
+                    <button name="action_done" string="Selesaikan Magang" type="object" class="oe_highlight" 
+                            invisible="state != 'active'" 
+                            groups="internship_management.group_internship_teacher,base.group_system"
+                            confirm="Apakah Anda yakin ingin menyelesaikan masa magang ini?"/>
+
+                    <button name="action_cancel" string="Batalkan" type="object" 
+                            invisible="state not in ['draft', 'active']" 
+                            groups="base.group_system"/>
+
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="No. Referensi"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Data Siswa">
+                            <field name="is_admin_or_teacher" invisible="1"/>
+                            <field name="student_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="student_nis"/>
+                            <field name="major"/>
+                        </group>
+                        <group string="Data Penempatan">
+                            <field name="dudi_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="dudi_email" widget="email"/>
+                            <field name="teacher_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="teacher_email" widget="email"/>
+                            <field name="date_start" readonly="state != 'draft'"/>
+                            <field name="date_end" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Hasil &amp; Penilaian">
+                            <group>
+                                <field name="grade" 
+                                       readonly="is_admin_or_teacher == False or state == 'done'" 
+                                       placeholder="Input nilai (0-100)"/>
+                                
+                                <field name="notes" 
+                                       readonly="is_admin_or_teacher == False or state == 'done'" 
+                                       placeholder="Catatan dari pembimbing..."/>
+                            </group>
+                        </page>
+                        <page string="Logbook Harian">
+                            <field name="logbook_ids" context="{'default_placement_id': active_id}">
+                                <tree editable="bottom">
+                                    <field name="date"/>
+                                    <field name="description"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+</odoo>

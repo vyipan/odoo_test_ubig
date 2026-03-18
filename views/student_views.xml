@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_internship_student_form" model="ir.ui.view">
+        <field name="name">internship.student.form</field>
+        <field name="model">internship.student</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="nama" string="Nama Siswa"/>
+                        <h1><field name="nama" placeholder="Contoh: Putra"/></h1>
+                    </div>
+                    
+                    <group>
+                        <group string="Data Akademik">
+                            <field name="nis"/>
+                            <field name="major"/>
+                            <field name="class_name"/>
+                        </group>
+                        <group string="Pembimbing &amp; Akun">
+                            <field name="teacher_id" options="{'no_create': True}"/>
+                            <field name="teacher_nip"/>        
+                            <field name="user_id" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Riwayat Magang">
+                            <field name="placement_ids" readonly="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="dudi_id"/>
+                                    <field name="date_start"/>
+                                    <field name="date_end"/>    
+                                    <field name="duration"/>
+                                    <field name="state" widget="badge"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_internship_student_search" model="ir.ui.view">
+        <field name="name">internship.student.search</field>
+        <field name="model">internship.student</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="nama"/>
+                <field name="nis"/>
+                <group expand="0" string="Group By">
+                    <filter name="Group_By_major" string="Jurusan" context="{'group_by': 'major'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>
